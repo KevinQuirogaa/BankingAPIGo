@@ -4,7 +4,7 @@ import (
 	"errors"
 	"github/KevinQuirogaa/BankingAPIGo/contracts"
 	"github/KevinQuirogaa/BankingAPIGo/models"
-	dto "github/KevinQuirogaa/BankingAPIGo/models/DTO"
+	Dto "github/KevinQuirogaa/BankingAPIGo/models/DTO"
 	"time"
 )
 
@@ -35,7 +35,7 @@ func (s *TransactionService) CreateTransaction(t *models.TransactionModel) error
 }
 
 // Servicio ListTransactions
-func (s *TransactionService) ListTransactions(fromStr, toStr string) ([]dto.TransactionResponse, error) {
+func (s *TransactionService) ListTransactions(fromStr, toStr string) ([]Dto.TransactionResponse, error) {
 	// Parsear fechas
 	from, err := time.Parse("2006-01-02", fromStr)
 	if err != nil {
@@ -56,7 +56,7 @@ func (s *TransactionService) ListTransactions(fromStr, toStr string) ([]dto.Tran
 	}
 
 	// Calcular running_balance
-	var res []dto.TransactionResponse
+	var res []Dto.TransactionResponse
 	var balance float64
 	for i := len(txs) - 1; i >= 0; i-- {
 		t := txs[i]
@@ -65,7 +65,7 @@ func (s *TransactionService) ListTransactions(fromStr, toStr string) ([]dto.Tran
 		} else {
 			balance -= t.Amount
 		}
-		res = append([]dto.TransactionResponse{{
+		res = append([]Dto.TransactionResponse{{
 			ID:             t.ID,
 			AccountID:      t.AccountID,
 			Amount:         t.Amount,
